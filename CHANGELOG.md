@@ -1,5 +1,16 @@
 # Changelog of vvdec-vulkan
 
+## v1.2.6 (2026-11-30)
+
+### Changes
+
+- Decoding without film grain no longer hashes every slice for the grain seed (upstream VVdeC PR #486 as reviewed).
+
+### Bug fixes
+
+- Fixed film grain on Cr samples whose brightness lies outside every Cr intensity interval: they got grain at Cb's
+  strength, on the CPU and the GPU; now they get none (upstream VVdeC PR #490).
+
 ## v1.2.5 (2026-11-26)
 
 ### Changes
