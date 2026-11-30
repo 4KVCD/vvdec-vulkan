@@ -771,7 +771,10 @@ bool DecLibParser::xDecodeSliceMain( InputNALUnit& nalu )
   m_pcParsePic->rap              = nalu.m_rap;
   m_pcParsePic->userData         = nalu.m_userData;
   m_pcParsePic->bits            += nalu.m_bits + m_nonVCLbits;
-  m_pcParsePic->grainSeed        = hashSliceNalu( m_pcParsePic->grainSeed, pcSlice->getPicHeader()->getPocLsb(), nalu.getBitstream().getFifo() );
+  if( m_filmGrainSeedEnabled )
+  {
+    m_pcParsePic->grainSeed = hashSliceNalu( m_pcParsePic->grainSeed, pcSlice->getPicHeader()->getPocLsb(), nalu.getBitstream().getFifo() );
+  }
   m_pcParsePic->layerId          = nalu.m_nuhLayerId;
   m_pcParsePic->subLayerNonReferencePictureDueToSTSA = false;
 

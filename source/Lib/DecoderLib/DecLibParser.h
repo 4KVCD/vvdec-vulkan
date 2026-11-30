@@ -134,6 +134,7 @@ private:
   std::unordered_set<int>   m_tmpSeenPocs;
   int                       m_maxPicReconSkip = 1;
   ErrHandlingFlags          m_errHandlingFlags = ERR_HANDLING_OFF;
+  bool                      m_filmGrainSeedEnabled = false;   // hash the slices into Picture::grainSeed, only for film grain synthesis
 
   CUChunkCache              m_cuChunkCache;
   TUChunkCache              m_tuChunkCache;
@@ -166,6 +167,7 @@ public:
   bool getNoOutputPriorPicsFlag () const                { return m_isNoOutputPriorPics; }
 
   void setDecodedSEIMessageOutputStream( std::ostream* pOpStream ) { m_pDecodedSEIOutputStream = pOpStream; }
+  void setFilmGrainSeedEnabled( bool enabled ) { m_filmGrainSeedEnabled = enabled; }
 #if VVDEC_VULKAN
   void setGpuParseService( gpu::ParseService* service, gpu::PlanePool* planes )
   {

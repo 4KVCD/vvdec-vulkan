@@ -632,7 +632,6 @@ void FilmGrain::init_sei()
 
   for( c = 0; c < 3; c++ )
   {
-    memset( slut, 0, sizeof( slut ) );
     if( c < 2 )
     {
       np = 0;
@@ -723,6 +722,9 @@ void FilmGrain::init_sei()
       // 3. Fill up LUTs
       for( int cc = std::min( c, 1 ); cc <= c; cc++ )
       {
+        // Each component starts from scale 0: a level outside all of its intensity intervals gets no grain
+        // (Cr's table is built right after Cb's, so it must not keep Cb's values).
+        memset( slut, 0, sizeof( slut ) );
         if( cfg.comp_model_present_flag[cc] )
         {
           memset( plut, 255, sizeof( plut ) );
@@ -844,8 +846,8 @@ void FilmGrain::updateFGC( vvdecSEIFilmGrainCharacteristics* fgc )
 
 void FilmGrain::prepareBlockSeeds( int width, int height, uint32_t pictureSeed, uint32_t* blockSeeds )
 {
-  // prng() never leaves 0, which would give every block the same pattern offset
-  uint32_t rnd = pictureSeed ? pictureSeed : 0xdeadbeef;
+  // prng() never leaves 0 and turns 1 into 0, which would give every block the same pattern offset
+  uint32_t rnd = pictureSeed > 1 ? pictureSeed : 0xdeadbeef;
 
   // Each line of 16x16 blocks starts where the line above left the random generator
   m_line_seeds.resize( ( height + 15 ) / 16 );

@@ -116,6 +116,7 @@ public:
 
   void     setDecodedSEIMessageOutputStream( std::ostream* pOpStream ) { m_decLibParser.setDecodedSEIMessageOutputStream( pOpStream ); }
   void     setDecodedPictureHashSEIEnabled( int enabled ) { m_decodedPictureHashSEIEnabled = enabled; }
+  void     setFilmGrainSeedEnabled( bool enabled ) { m_decLibParser.setFilmGrainSeedEnabled( enabled ); }
   uint32_t getNumberOfChecksumErrorsDetected() const { return m_numberOfChecksumErrorsDetected; }
   void     checkPictureHashSEI( Picture* pcPic );
   // Readies the picture for its output: with the GPU's parse, its planes filled from its twins (its download), and the

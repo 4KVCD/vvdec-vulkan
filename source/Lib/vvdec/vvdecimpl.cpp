@@ -153,6 +153,7 @@ int VVDecImpl::init( const vvdecParams& params, vvdecCreateBufferCallback create
 
     // initialize decoder class
     m_cDecLib->setDecodedPictureHashSEIEnabled( (int) params.verifyPictureHash );
+    m_cDecLib->setFilmGrainSeedEnabled( params.filmGrainSynthesis );
 //    if (!m_outputDecodedSEIMessagesFilename.empty())
 //    {
 //      std::ostream &os=m_seiMessageFileStream.is_open() ? m_seiMessageFileStream : std::cout;
