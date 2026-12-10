@@ -648,6 +648,8 @@ bool DecLibParser::xDecodeSliceHead( InputNALUnit& nalu )
     m_prevSliceSkipped = true;
     m_skippedPOC       = m_apcSlicePilot->getPOC();
     msg( VERBOSE, "POC %i: RASL not decodable\n", m_skippedPOC );
+    // prefix SEIs belong to the skipped picture's PU
+    m_prefixSEINALUs.clear();
     return false;
   }
 
