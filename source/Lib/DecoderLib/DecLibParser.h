@@ -182,7 +182,8 @@ private:
 
   void xActivateParameterSets( const int layerId );
   void prepareUnavailablePicture( bool isLost, const PPS* pps, int iUnavailablePoc, const int layerId, const bool longTermFlag, const int temporalId );
-  void applyReferencePictureListBasedMarking( Slice* currSlice, const int layerId, const PPS& pps );
+  void markAllRefPicsUnused( const int layerId );
+  void applyReferencePictureListBasedMarking( Slice* currSlice, const int layerId );
 
   void xParsePrefixSEImessages();
   void xParsePrefixSEIsForUnknownVCLNal();
