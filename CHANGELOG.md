@@ -1,5 +1,18 @@
 # Changelog of vvdec-vulkan
 
+## v1.2.7 (2026-12-09)
+
+### Bug fixes
+
+- Fixed film grain on the first picture decoded after a seek, or after a start in the middle of a stream: when that
+  picture carries no film grain SEI of its own, it got the grain of the skipped (RASL) pictures before it (upstream
+  VVdeC 83cbe751).
+- Fixed memory that grew for as long as a stream was decoded: a copy of every SEI was kept until the decoder closed,
+  an estimated 58 MB over a 2-hour film with film grain (upstream VVdeC 83cbe751).
+- Damaged or hostile streams can no longer overflow picture order counts or window sizes, index past fixed tables,
+  change a parameter set in the middle of a picture, or make the decoder generate missing reference pictures without
+  end (upstream VVdeC 83cbe751's security fixes). Valid streams decode to the same pictures as before.
+
 ## v1.2.6 (2026-11-30)
 
 ### Changes
