@@ -83,9 +83,6 @@ class DecLib
   int  m_iMaxTemporalLayer  = -1;
   bool m_checkMissingOutput = false;
 
-  std::vector<NalUnitType> m_pictureUnitNals;
-  std::list<InputNALUnit>  m_pictureSeiNalus;
-
 #if VVDEC_VULKAN
   gpu::Context*            m_gpu = nullptr;   // the Vulkan device, when the pictures are reconstructed on the GPU
   UserAllocator            m_gpuAllocator;    // the picture buffers then: host memory the GPU reaches
@@ -124,10 +121,6 @@ public:
   void     prepareOutput( Picture* pcPic );
 
   void     checkNalUnitConstraints( uint32_t naluType );
-  void     checkSeiInPictureUnit();
-  void     resetPictureSeiNalus();
-  void     checkAPSInPictureUnit();
-  void     resetPictureUnitNals() { m_pictureUnitNals.clear(); }
 
 
   ThreadPool& getThreadPool() { return *m_decodeThreadPool; }

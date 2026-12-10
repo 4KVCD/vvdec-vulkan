@@ -263,14 +263,12 @@ bool DecLibParser::parse( InputNALUnit& nalu )
 
   case NAL_UNIT_PREFIX_SEI:
     // Buffer up prefix SEI messages until SPS of associated VCL is known.
-    m_prefixSEINALUs.emplace_back( nalu );
-    m_pictureSeiNalus.emplace_back( std::move( nalu ) );
+    m_prefixSEINALUs.emplace_back( std::move( nalu ) );
     return false;
 
   case NAL_UNIT_SUFFIX_SEI:
     if( m_pcParsePic /*&& !m_pcParsePic->wasLost*/ )
     {
-      m_pictureSeiNalus.emplace_back( nalu );
       const SPS* sps = m_parameterSetManager.getActiveSPS();
       const VPS* vps = m_parameterSetManager.getVPS( sps->getVPSId() );
       m_seiReader.parseSEImessage( &( nalu.getBitstream() ), m_pcParsePic->seiMessageList, nalu.m_nalUnitType, nalu.m_nuhLayerId, nalu.m_temporalId, vps, sps, m_HRD, m_pDecodedSEIOutputStream );
@@ -422,29 +420,6 @@ Picture* DecLibParser::getNextDecodablePicture()
   Picture * pic = m_parseFrameList.front();
   m_parseFrameList.pop_front();
   return pic;
-}
-
-void DecLibParser::checkAPSInPictureUnit()
-{
-  bool firstVCLFound  = false;
-  bool suffixAPSFound = false;
-
-  for( auto &nalu : m_pictureUnitNals )
-  {
-    if( NALUnit::isVclNalUnitType(nalu) )
-    {
-      firstVCLFound = true;
-      CHECK( suffixAPSFound, "When any suffix APS NAL units are present in a PU, they shall follow the last VCL unit of the PU" );
-    }
-    else if( nalu == NAL_UNIT_PREFIX_APS )
-    {
-      CHECK( firstVCLFound, "When any prefix APS NAL units are present in a PU, they shall precede the first VCL unit of the PU");
-    }
-    else if( nalu == NAL_UNIT_SUFFIX_APS )
-    {
-      suffixAPSFound = true;
-    }
-  }
 }
 
 bool DecLibParser::xDecodeSliceHead( InputNALUnit& nalu )

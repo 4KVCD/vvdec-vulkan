@@ -103,8 +103,6 @@ private:
 
   DCI*     m_dci                  = nullptr;
 
-  std::vector<NalUnitType>  m_pictureUnitNals;
-  std::list<InputNALUnit>   m_pictureSeiNalus;
   std::list<InputNALUnit>   m_prefixSEINALUs;   /// Buffered up prefix SEI NAL Units.
 
   std::ostream*             m_pDecodedSEIOutputStream = nullptr;
@@ -175,9 +173,6 @@ public:
     m_gpuPlanes       = planes;
   }
 #endif
-
-  void checkAPSInPictureUnit    ();
-  void resetPictureUnitNals     ()                      { m_pictureUnitNals.clear(); }
 
   const ParameterSetManager& getParameterSetManager() const { return m_parameterSetManager; }
 
